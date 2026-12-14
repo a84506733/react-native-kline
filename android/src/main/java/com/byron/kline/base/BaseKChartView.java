@@ -343,9 +343,9 @@ public abstract class BaseKChartView extends ScrollAndScaleView {
     protected Status.KlineStatus klineStatus = Status.KlineStatus.K_LINE;
 
     /**
-     * 量视图是否显示为线
+     * 量视图显示样式（默认柱状图，分时线与 K 线均显示柱状图，颜色跟随涨跌蜡烛图）
      */
-    protected Status.VolChartStatus volChartStatus;
+    protected Status.VolChartStatus volChartStatus = Status.VolChartStatus.BAR_CHART;
 
     /**
      * 数据
@@ -1827,7 +1827,7 @@ public abstract class BaseKChartView extends ScrollAndScaleView {
     public void renderLineFill(Canvas canvas, Paint paint, float startX, float startValue, float stopX,
                                float stopValue) {
 
-        float y = displayHeight + chartPaddingTop + chartPaddingBottom;
+        float y = mainRect.bottom;
         LinearGradient linearGradient = new LinearGradient(startX, chartPaddingTop,
                 stopX, y, timeLineFillTopColor, timeLineFillBottomColor, Shader.TileMode.CLAMP);
         paint.setShader(linearGradient);

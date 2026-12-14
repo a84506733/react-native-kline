@@ -286,11 +286,13 @@ class RNKlineView(context: Context) : FrameLayout(context) {
   fun setIncreaseColor(value: String?) {
     if (value.isNullOrBlank()) return
     chartView.setIncreaseColor(color(value))
+    chartView.invalidate()
   }
 
   fun setDecreaseColor(value: String?) {
     if (value.isNullOrBlank()) return
     chartView.setDecreaseColor(color(value))
+    chartView.invalidate()
   }
 
   fun setSelectedXLabelBackgroundColor(value: String?) {

@@ -98,7 +98,7 @@ public class VolumeRender extends BaseRender {
         if (0 != vol && top > bottom - 2) {
             top = bottom - 2;
         }
-        if ((null == view.getVolChartStatus() && view.getKlineStatus().showLine()) || view.getVolChartStatus() == Status.VolChartStatus.LINE_CHART) {
+        if (view.getVolChartStatus() == Status.VolChartStatus.LINE_CHART) {
             canvas.drawRect(curX - lineVolWidth, top, curX + lineVolWidth, bottom, linePaint);
         } else if (close >= open) {//涨
             canvas.drawRect(curX - r, top, curX + r, bottom, increasePaint);

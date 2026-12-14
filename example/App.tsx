@@ -26,7 +26,7 @@ export default class App extends Component {
     let res = null;
     try {
       res = await axios.get(
-        'https://www.binance.com/api/v3/uiKlines?symbol=SHIBUSDT&interval=5m&limit=1000',
+        'https://www.binance.com/api/v3/uiKlines?symbol=BTCUSDT&interval=5m&limit=1000',
         { timeout: 20000 },
       );
     } catch (err) {
@@ -130,7 +130,7 @@ export default class App extends Component {
           pricePrecision={9}
           // mainBackgroundColor={'#FF0000'}
           // onMoreKLineData={this.onMoreKLineData}
-          indicators={[KLineIndicator.MainMA, KLineIndicator.ChildWR,KLineIndicator.ChildKDJ]}
+          indicators={[KLineIndicator.MainNONE,KLineIndicator.TimeLineShow, KLineIndicator.ChildWR, KLineIndicator.ChildKDJ]}
           ma1Color={"#E8AF04"}
           ma2Color={"#D5319B"}
           ma3Color={"#594fBA"}
@@ -138,7 +138,7 @@ export default class App extends Component {
           decreaseColor={"#00C07B"}
           limitTextColor={'#999999'}
           locales={["Time", "Open", "High", "Low", "Close", "Change", "Chg", "Volume"]}
-        mainBackgroundColor={'#ffffff'}
+          mainBackgroundColor={'#ffffff'}
         />
       </SafeAreaView>
     );

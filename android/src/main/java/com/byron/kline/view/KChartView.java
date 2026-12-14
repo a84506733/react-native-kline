@@ -1982,11 +1982,12 @@ public class KChartView extends BaseKChartView {
     /**
      * 设置成交量视图显示 柱/线
      *
-     * @param volChartStatus defaul time line show line chart , K line show barChart
+     * @param volChartStatus default BAR_CHART for both K line and time line
      * @return {@link KChartView}
      */
     public KChartView setVolChartStatues(Status.VolChartStatus volChartStatus) {
         this.volChartStatus = volChartStatus;
+        invalidate();
         return this;
     }
 
